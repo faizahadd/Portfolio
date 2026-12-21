@@ -1,470 +1,206 @@
 <!DOCTYPE html>
 <html lang="fr">
+<!-- Tiens, quelqu'un qui lit le code source. Bon réflexe : Rkh7dG91am91cnNfbGlyZV9sZV9jb2RlX3NvdXJjZX0= -->
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Faiza HADDADI | Cybersecurity Portfolio</title>
-    <link rel="stylesheet" href="styles.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Faiza Haddadi, cybersécurité</title>
+    <meta name="description" content="Portfolio de Faiza Haddadi, étudiante en Master 2 Sécurité des Systèmes Informatiques à Rouen et alternante chez Sanofi. Projets en cryptographie, réponse à incident et analyse de risques.">
+    <meta property="og:title" content="Faiza Haddadi, cybersécurité">
+    <meta property="og:description" content="Master 2 SSI à Rouen, alternante chez Sanofi. Mes projets et mon parcours.">
+    <meta property="og:type" content="website">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23060b1a'/%3E%3Cpath d='M16 5 26 16 16 27 6 16z' fill='%2335e6ff'/%3E%3C/svg%3E">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;600&family=Tektur:wght@500;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <!-- Matrix rain background -->
-    <canvas id="matrix-bg"></canvas>
-    
-    <!-- Navigation -->
-    <nav class="navbar">
-        <div class="nav-container">
-            <div class="logo">
-                <span class="terminal-prompt">faiza@security:~$</span>
-            </div>
-            <ul class="nav-menu">
-                <li><a href="#home" class="nav-link">Accueil</a></li>
-                <li><a href="#about" class="nav-link">À propos</a></li>
-                <li><a href="#projects" class="nav-link">Projets</a></li>
-                <li><a href="#skills" class="nav-link">Compétences</a></li>
-                <li><a href="#experience" class="nav-link">Expérience</a></li>
-                <li><a href="#contact" class="nav-link">Contact</a></li>
-            </ul>
-            <div class="hamburger">
-                <span></span>
-                <span></span>
-                <span></span>
-            </div>
-        </div>
-    </nav>
+    <a class="skip" href="#projets">Aller au contenu</a>
 
-    <!-- Hero Section -->
-    <section id="home" class="hero">
-        <div class="hero-container">
-            <div class="terminal-window">
-                <div class="terminal-header">
-                    <span class="terminal-button red"></span>
-                    <span class="terminal-button yellow"></span>
-                    <span class="terminal-button green"></span>
-                    <span class="terminal-title">faiza@security: ~</span>
-                </div>
-                <div class="terminal-body">
-                    <p><span class="prompt">root@security:~#</span> <span class="command">whoami</span></p>
-                    <p class="output typing-text" id="typing-name">Faiza HADDADI</p>
-                    <p><span class="prompt">root@security:~#</span> <span class="command">cat role.txt</span></p>
-                    <p class="output typing-text" id="typing-role">Étudiante en Cybersécurité | M1 SSI</p>
-                    <p><span class="prompt">root@security:~#</span> <span class="command">./mission.sh</span></p>
-                    <p class="output typing-text" id="typing-mission">À la recherche d'une alternance en cybersécurité</p>
-                    <p class="output typing-text" id="typing-date">Septembre 2026 - Alternance 1 an</p>
-                    <p class="cursor-line"><span class="prompt">root@security:~#</span> <span class="cursor">█</span></p>
-                </div>
-            </div>
-            <div class="hero-cta">
-                <a href="#projects" class="btn btn-primary">
-                    <span>&gt;_</span> Voir mes projets
-                </a>
-                <a href="#contact" class="btn btn-secondary">
-                    <span>📧</span> Me contacter
-                </a>
-            </div>
+    <header class="bar">
+        <div class="wrap">
+            <a class="brand" href="#accueil">Faiza Haddadi</a>
+            <nav aria-label="Navigation principale">
+                <a href="#projets">Projets</a>
+                <a href="#parcours">Parcours</a>
+                <a href="#competences">Compétences</a>
+                <a href="#contact">Contact</a>
+            </nav>
+            <a class="score" href="#terminal">Flags <span id="score">0/3</span></a>
         </div>
-        <div class="scroll-indicator">
-            <span>Scroll</span>
-            <div class="scroll-arrow"></div>
+    </header>
+
+    <section id="accueil" class="hero">
+        <canvas id="wall" aria-hidden="true"></canvas>
+        <div class="wrap">
+            <h1 aria-label="Faiza Haddadi"><span data-decode>Faiza</span> <span data-decode>Haddadi</span></h1>
+            <p>Je protège des systèmes, et j'apprends comment on les casse. Master 2 Sécurité des Systèmes Informatiques à Rouen, en alternance chez Sanofi.</p>
+            <p class="actions">
+                <a class="btn full" href="#projets">Voir mes projets</a>
+                <a class="btn" href="#terminal">Ouvrir le terminal</a>
+            </p>
         </div>
     </section>
 
-    <!-- About Section -->
-    <section id="about" class="about">
-        <div class="container">
-            <h2 class="section-title">
-                <span class="title-accent">//</span> À propos
-            </h2>
-            <div class="about-content">
-                <div class="about-text">
-                    <div class="cyber-card">
-                        <div class="card-header">
-                            <span class="status-dot"></span>
-                            <span>profile.json</span>
-                        </div>
-                        <div class="card-body">
-                            <p class="about-intro">
-                                Passionnée par la <span class="highlight">cybersécurité</span> et les défis techniques, 
-                                je suis actuellement en Master 1 Sécurité des Systèmes Informatiques à l'Université de Rouen Normandie.
-                            </p>
-                            <p>
-                                Mon parcours m'a permis d'acquérir des compétences solides en 
-                                <span class="highlight">cryptographie</span>, <span class="highlight">sécurité réseau</span>, 
-                                et <span class="highlight">administration système</span>. 
-                            </p>
-                            <p>
-                                En parallèle de mes études, je suis <span class="highlight">animatrice scientifique</span>, 
-                                ce qui me permet de développer mes compétences en communication et vulgarisation, 
-                                notamment sur des thématiques liées à l'IA et au numérique.
-                            </p>
-                            <div class="interests">
-                                <h3><span class="highlight">$</span> Centres d'intérêt</h3>
-                                <div class="interest-tags">
-                                    <span class="tag">🚩 CTF</span>
-                                    <span class="tag">🥋 Taekwondo</span>
-                                    <span class="tag">📚 Lecture</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="about-stats">
-                    <div class="stat-card">
-                        <div class="stat-value" data-target="3">0</div>
-                        <div class="stat-label">Années d'études</div>
-                    </div>
-                    <div class="stat-card">
-                        <div class="stat-value" data-target="2">0</div>
-                        <div class="stat-label">Projets majeurs</div>
-                    </div>
-                    <div class="stat-card">
-                        <div class="stat-value" data-target="15">0</div>
-                        <div class="stat-label">Technologies maîtrisées</div>
-                    </div>
-                </div>
+    <section id="terminal" class="wrap block term-grid">
+        <div>
+            <h2 data-decode>Interrogez-moi</h2>
+            <p>Ce terminal répond pour de vrai. Tapez une commande, ou choisissez-en une.</p>
+            <div class="quick" id="quick">
+                <button type="button">whoami</button>
+                <button type="button">nmap faiza</button>
+                <button type="button">cat sanofi.txt</button>
+                <button type="button">ls</button>
+                <button type="button">aide</button>
             </div>
+            <div class="ctf">
+                <h3>Trois flags sont cachés sur ce site</h3>
+                <p>Ils ont la forme FH{...}. Validez-les ici avec la commande <code>flag</code>. Bloqué ? Tapez <code>indice</code>.</p>
+            </div>
+        </div>
+        <div class="term" id="term">
+            <div class="out" id="out" role="log" aria-label="Sortie du terminal" tabindex="0"></div>
+            <form id="prompt">
+                <label for="cmd">visiteur@faiza:~$</label>
+                <input id="cmd" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="send">
+            </form>
         </div>
     </section>
 
-    <!-- Projects Section -->
-    <section id="projects" class="projects">
-        <div class="container">
-            <h2 class="section-title">
-                <span class="title-accent">//</span> Projets
-            </h2>
-            <div class="projects-grid">
-                <!-- Project 1: Mental Poker -->
-                <div class="project-card">
-                    <div class="project-header">
-                        <div class="project-icon">🃏</div>
-                        <div class="project-status">
-                            <span class="status-badge ongoing">En cours</span>
-                        </div>
-                    </div>
-                    <h3 class="project-title">Mental Poker - Protocoles Cryptographiques P2P</h3>
-                    <p class="project-desc">
-                        Conception et implémentation d'un système peer-to-peer sécurisé avec chiffrement 
-                        asymétrique et signatures numériques. Développement de protocoles de preuve à 
-                        divulgation nulle de connaissance (Zero-Knowledge Proof).
-                    </p>
-                    <div class="project-details">
-                        <div class="detail-item">
-                            <strong>Rôle:</strong> Team Lead (équipe de 8)
-                        </div>
-                        <div class="detail-item">
-                            <strong>Défis:</strong> Simulation d'attaques MITM, replay, collusion et audit de sécurité
-                        </div>
-                    </div>
-                    <div class="project-tech">
-                        <span class="tech-tag">Cryptographie</span>
-                        <span class="tech-tag">Réseau P2P</span>
-                        <span class="tech-tag">Zero-Knowledge</span>
-                        <span class="tech-tag">Scrum</span>
-                    </div>
-                    <div class="project-links">
-                        <a href="#" class="project-link">
-                            <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
-                                <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/>
-                            </svg>
-                            Voir sur GitHub
-                        </a>
-                    </div>
-                </div>
+    <main>
+        <section id="projets" class="wrap block">
+            <h2 data-decode>Projets</h2>
 
-                <!-- Project 2: Phishing Simulation -->
-                <div class="project-card">
-                    <div class="project-header">
-                        <div class="project-icon">🎣</div>
-                        <div class="project-status">
-                            <span class="status-badge completed">Terminé</span>
-                        </div>
+            <article class="lead">
+            <!-- Démo de mental poker : le chiffrement est fait dans script.js -->
+            <div class="demo">
+                <ul class="hand" id="hand" aria-label="Cinq cartes chiffrées"></ul>
+                <p class="status" id="status" aria-live="polite">Ces cinq cartes sont chiffrées. Il faut les clés des trois joueurs pour les lire.</p>
+                <div class="keys" id="keys">
+                    <button type="button" data-player="0">Clé d'Alice</button>
+                    <button type="button" data-player="1">Clé de Bob</button>
+                    <button type="button" data-player="2">Votre clé</button>
+                    <button type="button" id="deal" hidden>Redistribuer</button>
+                </div>
+            </div>
+                <div>
+                    <h3>Mental Poker</h3>
+                    <p class="when">Octobre 2025 à juin 2026, cheffe de projet d'une équipe de 8</p>
+                    <p>Comment jouer aux cartes à distance sans arbitre, quand personne ne se fait confiance ? Avec mon équipe, on a travaillé sur un jeu en pair à pair où c'est la cryptographie qui empêche de tricher. J'ai mené le projet et je l'ai présenté lors d'un meetup.</p>
+                    <p>On s'est appuyés sur le protocole de Barnett-Smart, via la bibliothèque LibTMCG, et on a simulé des attaques pour l'éprouver : homme du milieu, rejeu et collusion entre joueurs.</p>
+                    <p class="tools">Chiffrement asymétrique, signatures numériques, preuves à divulgation nulle, réseau P2P, Scrum</p>
+                </div>
+                <div class="how">
+                    <h4>Le principe</h4>
+                    <ol>
+                        <li><strong>Une clé partagée.</strong> Chaque joueur garde un morceau de la clé. Aucun ne peut déchiffrer seul.</li>
+                        <li><strong>Un mélange vérifiable.</strong> Chacun mélange et rechiffre le paquet, puis prouve qu'il n'a pas triché sans rien révéler.</li>
+                        <li><strong>Une carte dévoilée à plusieurs.</strong> Elle n'apparaît que si tout le monde retire sa part du chiffrement.</li>
+                    </ol>
+                </div>
+            </article>
+
+            <div class="rows">
+                <article>
+                    <p class="when">Octobre 2026 à mars 2027<br><span class="now">En cours</span></p>
+                    <div>
+                        <h3>Réponse à incident</h3>
+                        <p>Projet de groupe de M2, mené pour une cliente. Je rédige des fiches de collecte de preuves et les scénarios d'incident du document d'architecture technique. Dans notre étude des outils DFIR, je m'occupe de l'analyse de malwares.</p>
+                        <p class="tools">DFIR, FLARE-VM, REMnux</p>
                     </div>
-                    <h3 class="project-title">Simulation d'Attaques de Phishing</h3>
-                    <p class="project-desc">
-                        Projet personnel visant à créer un environnement de démonstration isolé pour simuler 
-                        des campagnes de phishing réalistes. Utilisation de GoPhish pour configurer et déployer 
-                        des scénarios d'attaque, avec MailPit pour l'analyse détaillée.
-                    </p>
-                    <div class="project-details">
-                        <div class="detail-item">
-                            <strong>Environnement:</strong> VM Windows 10 isolée
-                        </div>
-                        <div class="detail-item">
-                            <strong>Objectif:</strong> Sensibilisation et démonstration des techniques d'ingénierie sociale
-                        </div>
+                </article>
+                <article>
+                    <p class="when">Novembre 2026 à janvier 2027<br><span class="now">En cours</span></p>
+                    <div>
+                        <h3>Machines virtuelles en libre-service</h3>
+                        <p>Projet de groupe de M2 en administration réseau. On installe Proxmox dans une machine virtuelle fournie par l'université, pour que les étudiants puissent obtenir leurs propres VM.</p>
+                        <p class="tools">Proxmox, VMware vSphere, virtualisation imbriquée</p>
                     </div>
-                    <div class="project-tech">
-                        <span class="tech-tag">GoPhish</span>
-                        <span class="tech-tag">MailPit</span>
-                        <span class="tech-tag">VirtualBox</span>
-                        <span class="tech-tag">Sécurité Offensive</span>
+                </article>
+                <article>
+                    <p class="when">Fin 2026</p>
+                    <div>
+                        <h3>Analyse de risques EBIOS RM</h3>
+                        <p>Étude de cours sur le site d'une boutique de vêtements en ligne, avec la méthode EBIOS Risk Manager de l'ANSSI.</p>
+                        <p class="tools">EBIOS RM, gouvernance, gestion des risques</p>
                     </div>
-                    <div class="project-links">
-                        <a href="#" class="project-link">
-                            <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
-                                <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/>
-                            </svg>
-                            Documentation
-                        </a>
+                </article>
+                <article>
+                    <p class="when">Projet personnel<br>Terminé</p>
+                    <div>
+                        <h3>Simulation de phishing</h3>
+                        <p>Un environnement isolé pour monter de fausses campagnes de phishing et montrer comment elles fonctionnent, dans un but de sensibilisation. Les mails sont capturés par MailPit, puis analysés.</p>
+                        <p class="tools">GoPhish, MailPit, VirtualBox, Windows 10</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section id="parcours" class="tint">
+            <div class="wrap block">
+                <h2 data-decode>Parcours</h2>
+                <div class="two">
+                    <div>
+                        <h3 class="col">Expérience</h3>
+                        <article class="step">
+                            <p class="when">Octobre 2026 à septembre 2027</p>
+                            <h4>Alternante chez Sanofi</h4>
+                            <p>Sécurité des systèmes d'information et gestion de l'obsolescence, auprès du responsable informatique du site. Mon poste couvre la conformité cybersécurité, la gestion des correctifs, le suivi du matériel et des logiciels en fin de vie, et la veille technologique.</p>
+                        </article>
+                        <article class="step">
+                            <p class="when">Février 2024 à août 2026</p>
+                            <h4>Animatrice scientifique</h4>
+                            <p>Visites guidées et animations à Rouen sur l'IA, le numérique, l'espace et la biologie marine, pour des groupes de 30 à 40 personnes, enfants comme adultes. J'y ai appris à expliquer simplement des sujets compliqués.</p>
+                        </article>
+                    </div>
+                    <div>
+                        <h3 class="col">Formation</h3>
+                        <article class="step">
+                            <p class="when">2025 à 2027</p>
+                            <h4>Master Sécurité des Systèmes Informatiques</h4>
+                            <p>Université de Rouen Normandie. Exploitation de vulnérabilités, pentest web, cryptographie, administration réseau et réponse à incident. Je suis aussi représentante de la promotion de M2.</p>
+                        </article>
+                        <article class="step">
+                            <p class="when">2022 à 2025</p>
+                            <h4>Licence Informatique</h4>
+                            <p>Université de Rouen Normandie. Réseaux, systèmes d'exploitation, compilation et programmation.</p>
+                        </article>
+                        <article class="step">
+                            <p class="when">2021 à 2022</p>
+                            <h4>Licence Mathématiques et Informatique</h4>
+                            <p>USTHB, Alger. Première année.</p>
+                        </article>
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Skills Section -->
-    <section id="skills" class="skills">
-        <div class="container">
-            <h2 class="section-title">
-                <span class="title-accent">//</span> Compétences
-            </h2>
-            <div class="skills-container">
-                <!-- Cybersecurity -->
-                <div class="skill-category">
-                    <h3 class="category-title">
-                        <span class="icon">🔐</span> Cybersécurité
-                    </h3>
-                    <div class="skill-items">
-                        <div class="skill-item">
-                            <span class="skill-name">Cryptographie RSA</span>
-                            <div class="skill-bar">
-                                <div class="skill-progress" data-progress="85"></div>
-                            </div>
-                        </div>
-                        <div class="skill-item">
-                            <span class="skill-name">Pare-feu (UFW)</span>
-                            <div class="skill-bar">
-                                <div class="skill-progress" data-progress="80"></div>
-                            </div>
-                        </div>
-                        <div class="skill-item">
-                            <span class="skill-name">ISO 27001 / RGPD</span>
-                            <div class="skill-bar">
-                                <div class="skill-progress" data-progress="75"></div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+        <section id="competences" class="wrap block">
+            <h2 data-decode>Compétences</h2>
+            <dl class="skills">
+                <div><dt>Gouvernance et risques</dt><dd>ISO 27001, EBIOS RM, RGPD</dd></div>
+                <div><dt>Sécurité offensive</dt><dd>Pentest web (OWASP, XSS, injection SQL), exploitation de binaires, simulation de phishing</dd></div>
+                <div><dt>Cryptographie</dt><dd>RSA, signatures numériques, protocoles à divulgation nulle</dd></div>
+                <div><dt>Réseaux</dt><dd>TCP/IP, DNS, DHCP, ARP, Wireshark, pare-feu UFW</dd></div>
+                <div><dt>Systèmes</dt><dd>Linux, Windows, Docker, VMware, Proxmox, Microsoft Azure</dd></div>
+                <div><dt>Programmation</dt><dd>Python, C, Java, PHP, JavaScript, OCaml, assembleur, SQL (Oracle, MariaDB), Git</dd></div>
+                <div><dt>Langues</dt><dd>Français, anglais, arabe, kabyle</dd></div>
+                <div><dt>À côté</dt><dd>CTF, taekwondo, lecture</dd></div>
+            </dl>
+        </section>
+    </main>
 
-                <!-- Networks & Systems -->
-                <div class="skill-category">
-                    <h3 class="category-title">
-                        <span class="icon">🌐</span> Réseaux & Systèmes
-                    </h3>
-                    <div class="skill-items">
-                        <div class="skill-item">
-                            <span class="skill-name">TCP/IP, DHCP, DNS, ARP</span>
-                            <div class="skill-bar">
-                                <div class="skill-progress" data-progress="90"></div>
-                            </div>
-                        </div>
-                        <div class="skill-item">
-                            <span class="skill-name">Wireshark</span>
-                            <div class="skill-bar">
-                                <div class="skill-progress" data-progress="85"></div>
-                            </div>
-                        </div>
-                        <div class="skill-item">
-                            <span class="skill-name">Linux / Windows</span>
-                            <div class="skill-bar">
-                                <div class="skill-progress" data-progress="88"></div>
-                            </div>
-                        </div>
-                        <div class="skill-item">
-                            <span class="skill-name">Docker / VMware</span>
-                            <div class="skill-bar">
-                                <div class="skill-progress" data-progress="80"></div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Programming -->
-                <div class="skill-category">
-                    <h3 class="category-title">
-                        <span class="icon">💻</span> Programmation
-                    </h3>
-                    <div class="skill-items">
-                        <div class="skill-item">
-                            <span class="skill-name">Python</span>
-                            <div class="skill-bar">
-                                <div class="skill-progress" data-progress="90"></div>
-                            </div>
-                        </div>
-                        <div class="skill-item">
-                            <span class="skill-name">Java / C</span>
-                            <div class="skill-bar">
-                                <div class="skill-progress" data-progress="85"></div>
-                            </div>
-                        </div>
-                        <div class="skill-item">
-                            <span class="skill-name">PHP / JavaScript</span>
-                            <div class="skill-bar">
-                                <div class="skill-progress" data-progress="75"></div>
-                            </div>
-                        </div>
-                        <div class="skill-item">
-                            <span class="skill-name">Assembleur / OCaml</span>
-                            <div class="skill-bar">
-                                <div class="skill-progress" data-progress="70"></div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Data & Cloud -->
-                <div class="skill-category">
-                    <h3 class="category-title">
-                        <span class="icon">☁️</span> Données & Cloud
-                    </h3>
-                    <div class="skill-items">
-                        <div class="skill-item">
-                            <span class="skill-name">SQL (Oracle, MariaDB)</span>
-                            <div class="skill-bar">
-                                <div class="skill-progress" data-progress="85"></div>
-                            </div>
-                        </div>
-                        <div class="skill-item">
-                            <span class="skill-name">Microsoft Azure</span>
-                            <div class="skill-bar">
-                                <div class="skill-progress" data-progress="70"></div>
-                            </div>
-                        </div>
-                        <div class="skill-item">
-                            <span class="skill-name">Git / GitLab</span>
-                            <div class="skill-bar">
-                                <div class="skill-progress" data-progress="90"></div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Experience Section -->
-    <section id="experience" class="experience">
-        <div class="container">
-            <h2 class="section-title">
-                <span class="title-accent">//</span> Expérience
-            </h2>
-            <div class="timeline">
-                <div class="timeline-item">
-                    <div class="timeline-dot"></div>
-                    <div class="timeline-content">
-                        <div class="timeline-date">Depuis Février 2024</div>
-                        <h3 class="timeline-title">Animatrice Scientifique</h3>
-                        <p class="timeline-description">
-                            Animation de visites guidées et vulgarisation scientifique pour différents publics 
-                            autour de thématiques variées comme l'IA, le numérique, l'espace et la biologie marine.
-                        </p>
-                        <div class="timeline-skills">
-                            <span class="skill-badge">Communication</span>
-                            <span class="skill-badge">Adaptabilité</span>
-                            <span class="skill-badge">Curiosité</span>
-                            <span class="skill-badge">Pédagogie</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="timeline-item">
-                    <div class="timeline-dot"></div>
-                    <div class="timeline-content">
-                        <div class="timeline-date">Sept 2025 - En cours</div>
-                        <h3 class="timeline-title">Master 1 Sécurité des Systèmes Informatiques</h3>
-                        <p class="timeline-location">Université de Rouen Normandie</p>
-                        <ul class="timeline-list">
-                            <li>Administration système et protocoles réseaux</li>
-                            <li>Programmation système avancée</li>
-                            <li>Administration et sécurité des bases de données</li>
-                        </ul>
-                    </div>
-                </div>
-                <div class="timeline-item">
-                    <div class="timeline-dot"></div>
-                    <div class="timeline-content">
-                        <div class="timeline-date">Sept 2022 - Juin 2025</div>
-                        <h3 class="timeline-title">Licence Informatique</h3>
-                        <p class="timeline-location">Université de Rouen Normandie</p>
-                        <ul class="timeline-list">
-                            <li>Réseaux et systèmes d'exploitation</li>
-                            <li>Architecture des ordinateurs et compilation</li>
-                            <li>Programmation multi-paradigmes</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Contact Section -->
-    <section id="contact" class="contact">
-        <div class="container">
-            <h2 class="section-title">
-                <span class="title-accent">//</span> Contact
-            </h2>
-            <div class="contact-content">
-                <div class="contact-info">
-                    <div class="cyber-card">
-                        <div class="card-header">
-                            <span class="status-dot"></span>
-                            <span>contact.sh</span>
-                        </div>
-                        <div class="card-body">
-                            <p class="contact-intro">
-                                Je suis actuellement à la recherche d'une <span class="highlight">alternance d'un an en cybersécurité</span> 
-                                (2 semaines école / 2 semaines entreprise) à partir de <span class="highlight">septembre 2026</span>.
-                            </p>
-                            <p>
-                                N'hésitez pas à me contacter pour discuter d'opportunités ou échanger sur la cybersécurité !
-                            </p>
-                            <div class="contact-methods">
-                                <div class="contact-method">
-                                    <span class="method-icon">📧</span>
-                                    <div class="method-details">
-                                        <strong>Email</strong>
-                                        <a href="mailto:haddadifaiza03@gmail.com">haddadifaiza03@gmail.com</a>
-                                    </div>
-                                </div>
-                                <div class="contact-method">
-                                    <span class="method-icon">📱</span>
-                                    <div class="method-details">
-                                        <strong>Téléphone</strong>
-                                        <a href="tel:+33749805604">07 49 80 56 04</a>
-                                    </div>
-                                </div>
-                                <div class="contact-method">
-                                    <span class="method-icon">💼</span>
-                                    <div class="method-details">
-                                        <strong>LinkedIn</strong>
-                                        <a href="https://linkedin.com/in/FaizaHADDADI" target="_blank">linkedin.com/in/FaizaHADDADI</a>
-                                    </div>
-                                </div>
-                                <div class="contact-method">
-                                    <span class="method-icon">📍</span>
-                                    <div class="method-details">
-                                        <strong>Localisation</strong>
-                                        <span>Rouen, Normandie</span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-content">
-                <p>&copy; 2026 Faiza HADDADI. Tous droits réservés.</p>
-                <p class="footer-terminal">
-                    <span class="prompt">root@security:~#</span> exit
-                </p>
-            </div>
+    <footer id="contact" class="contact">
+        <div class="wrap block">
+            <h2 data-decode>On en parle ?</h2>
+            <p>Pour un projet, une question ou un échange sur la cybersécurité, écrivez-moi.</p>
+            <p class="mail"><a href="mailto:haddadifaiza03@gmail.com">haddadifaiza03@gmail.com</a></p>
+            <p class="actions">
+                <button class="btn full" type="button" id="copy">Copier l'adresse</button>
+                <a class="btn" href="https://linkedin.com/in/FaizaHADDADI" target="_blank" rel="noopener">Voir mon LinkedIn</a>
+            </p>
+            <p class="end">Faiza Haddadi, Rouen, 2026</p>
         </div>
     </footer>
 
