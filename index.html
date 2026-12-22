@@ -1,209 +1,413 @@
 <!DOCTYPE html>
 <html lang="fr">
-<!-- Tiens, quelqu'un qui lit le code source. Bon réflexe : Rkh7dG91am91cnNfbGlyZV9sZV9jb2RlX3NvdXJjZX0= -->
+<!-- Vous lisez le code source : bon réflexe. Première clé du joker : Rkh7dG91am91cnNfbGlyZV9sZV9jb2RlX3NvdXJjZX0= -->
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Faiza Haddadi, cybersécurité</title>
-    <meta name="description" content="Portfolio de Faiza Haddadi, étudiante en Master 2 Sécurité des Systèmes Informatiques à Rouen et alternante chez Sanofi. Projets en cryptographie, réponse à incident et analyse de risques.">
-    <meta property="og:title" content="Faiza Haddadi, cybersécurité">
-    <meta property="og:description" content="Master 2 SSI à Rouen, alternante chez Sanofi. Mes projets et mon parcours.">
-    <meta property="og:type" content="website">
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23060b1a'/%3E%3Cpath d='M16 5 26 16 16 27 6 16z' fill='%2335e6ff'/%3E%3C/svg%3E">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;600&family=Tektur:wght@500;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Faiza Haddadi, cybersécurité</title>
+<meta name="claude:search" content="Portfolio de cybersécurité de Faiza Haddadi, construit autour d'une carte à jouer illustrée que l'on fait tourner entre défense et attaque. On y parcourt cinq projets dessinés comme des cartes, une démo de poker chiffré où l'on peut essayer de tricher, un parcours, des compétences et un défi caché. Aplats bleu, rouge et jaune. Aussi : site personnel, CV en ligne.">
+<meta name="description" content="Faiza Haddadi, étudiante en Master 2 Sécurité des Systèmes Informatiques à Rouen et alternante chez Sanofi. Projets en cryptographie, réponse à incident et analyse de risques.">
+<meta property="og:title" content="Faiza Haddadi, cybersécurité">
+<meta property="og:description" content="Master 2 SSI à Rouen, alternante chez Sanofi. Mes projets et mon parcours, cartes sur table.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d3fd8'/%3E%3Cpath d='M16 5C13 11 6 14 6 20a5 5 0 0 0 9 3l-2 5h6l-2-5a5 5 0 0 0 9-3c0-6-7-9-10-15z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Rokkitt:wght@700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <a class="skip" href="#projets">Aller au contenu</a>
+<a class="skip" href="#projets">Aller au contenu</a>
 
-    <header class="bar">
-        <div class="wrap">
-            <a class="brand" href="#accueil">Faiza Haddadi</a>
-            <nav aria-label="Navigation principale">
-                <a href="#projets">Projets</a>
-                <a href="#parcours">Parcours</a>
-                <a href="#competences">Compétences</a>
-                <a href="#contact">Contact</a>
-            </nav>
-            <a class="score" href="#terminal">Flags <span id="score">0/3</span></a>
+<!-- ============ Les dessins, définis une fois et réutilisés plus bas ============ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="pique" viewBox="0 0 24 24"><path d="M12 1C9 7 2 10 2 15.500a5 5 0 0 0 8.900 3L8.500 23h7l-2.400-4.500a5 5 0 0 0 8.900-3C22 10 15 7 12 1z"/></symbol>
+    <symbol id="coeur" viewBox="0 0 24 24"><path d="M12 22C8 16 1 13 1 7.500a5.700 5.700 0 0 1 11-2 5.700 5.700 0 0 1 11 2C23 13 16 16 12 22z"/></symbol>
+    <symbol id="carreau" viewBox="0 0 24 24"><path d="M12 1q3.500 6 8.500 11-5 5-8.500 11-3.500-6-8.500-11 5-5 8.500-11z"/></symbol>
+    <symbol id="trefle" viewBox="0 0 24 24"><path d="M12 1.500a5 5 0 0 0-4.300 7.600A5 5 0 1 0 11 17.500L8.500 23h7L13 17.500a5 5 0 1 0 3.300-8.400A5 5 0 0 0 12 1.500z"/></symbol>
+
+    <pattern id="losanges" width="30" height="30" patternUnits="userSpaceOnUse"><rect width="30" height="30" fill="#fff"/><path d="M15 0 30 15 15 30 0 15z" fill="#e2301f"/><circle cx="15" cy="15" r="4" fill="#ffc928"/></pattern>
+    <pattern id="ecailles" width="36" height="24" patternUnits="userSpaceOnUse"><rect width="36" height="24" fill="#e2301f"/><path d="M0 0a18 18 0 0 0 36 0M-18 12a18 18 0 0 0 36 0M18 12a18 18 0 0 0 36 0" fill="none" stroke="#16131c" stroke-width="3"/></pattern>
+    <pattern id="points" width="22" height="22" patternUnits="userSpaceOnUse"><rect width="22" height="22" fill="#1d3fd8"/><circle cx="6" cy="6" r="3" fill="#fff"/><circle cx="17" cy="17" r="3" fill="#ffc928"/></pattern>
+    <clipPath id="haut"><path d="M62 42H438V300L62 400z"/></clipPath>
+    <clipPath id="torse"><path d="M130 262H370V572H130z"/></clipPath>
+    <clipPath id="cadre"><rect x="62" y="42" width="376" height="616" rx="6"/></clipPath>
+
+    <g id="main-dessin" stroke="#16131c" stroke-width="4" fill="#fff" stroke-linejoin="round">
+      <path d="M20-38 76-20 92 60 34 46z" fill="var(--manche)"/>
+      <path d="M22-36 40-30 50 48 34 44z" fill="#ffc928"/>
+      <path d="M-4-36h26q14 14 14 38t-12 38H-4z"/>
+      <rect x="-24" y="-38" width="42" height="20" rx="10"/><rect x="-27" y="-19" width="45" height="20" rx="10"/><rect x="-26" y="0" width="44" height="20" rx="10"/><rect x="-22" y="19" width="40" height="18" rx="9"/>
+    </g>
+
+    <!-- Carte : le malware, épinglé comme un insecte -->
+    <symbol id="c-insecte" viewBox="0 0 500 700">
+      <rect width="500" height="700" rx="28" fill="#fff"/>
+      <rect x="62" y="42" width="376" height="616" rx="6" fill="#ffc928" stroke="#16131c" stroke-width="4"/>
+      <ellipse cx="272" cy="372" rx="118" ry="172" fill="#dd9a00"/>
+      <g fill="none" stroke="#16131c" stroke-width="13" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M178 290 112 262 92 204M322 290 388 262 408 204M160 360 98 366 80 410M340 360 402 366 420 410M176 430 116 470 108 540M324 430 384 470 392 540"/>
+        <path d="M222 178C206 130 178 116 148 112M278 178C294 130 322 116 352 112" stroke-width="8"/>
+      </g>
+      <path d="M190 212C190 158 310 158 310 212L304 240H196z" fill="#16131c"/>
+      <circle cx="214" cy="198" r="10" fill="#fff"/><circle cx="286" cy="198" r="10" fill="#fff"/>
+      <path d="M168 288C168 214 332 214 332 288z" fill="#1d3fd8" stroke="#16131c" stroke-width="6"/>
+      <path d="M250 270C140 262 128 380 152 450 172 506 214 540 250 546z" fill="#e2301f" stroke="#16131c" stroke-width="6"/>
+      <path d="M250 270C360 262 372 380 348 450 328 506 286 540 250 546z" fill="#b51f12" stroke="#16131c" stroke-width="6"/>
+      <path d="M164 330C172 300 200 288 226 288" fill="none" stroke="#ff9a8c" stroke-width="9" stroke-linecap="round"/>
+      <g font-family="Rokkitt,serif" font-weight="800" font-size="58" fill="#fff" text-anchor="middle"><text x="201" y="410">4D</text><text x="299" y="410">5A</text></g>
+      <path d="M250 328 306 92" stroke="#16131c" stroke-width="7"/><circle cx="309" cy="82" r="20" fill="#fff" stroke="#16131c" stroke-width="6"/><circle cx="303" cy="76" r="5" fill="#1d3fd8"/>
+      <g transform="rotate(-4 250 604)"><rect x="122" y="574" width="256" height="58" fill="#fff" stroke="#16131c" stroke-width="4"/><text x="250" y="613" text-anchor="middle" font-family="Rokkitt,serif" font-weight="800" font-size="29" fill="#16131c">Pièce à conviction</text></g>
+      <g id="idx-r" fill="#16131c"><text x="32" y="78" text-anchor="middle" font-family="Rokkitt,serif" font-weight="800" font-size="52">R</text><use href="#trefle" x="16" y="88" width="32" height="32"/></g>
+      <use href="#idx-r" transform="rotate(180 250 350)"/>
+    </symbol>
+
+    <!-- Une poupée, puis des poupées dans la poupée -->
+    <symbol id="poupee" viewBox="0 0 300 440" overflow="visible">
+      <path d="M150 6C208 6 238 48 238 100 238 130 228 146 236 164 278 200 294 260 288 322 282 392 240 434 150 434 60 434 18 392 12 322 6 260 22 200 64 164 72 146 62 130 62 100 62 48 92 6 150 6z" fill="var(--c)" stroke="#16131c" stroke-width="6"/>
+      <path d="M222 60C240 100 226 140 234 166 276 200 292 260 286 322 280 392 238 432 170 433 250 400 262 330 244 250 236 210 214 180 206 160z" fill="#16131c" opacity=".22"/>
+      <ellipse cx="150" cy="98" rx="60" ry="63" fill="#fff" stroke="#16131c" stroke-width="5"/>
+      <path d="M150 38C120 60 96 74 92 112 82 70 108 36 150 36 192 36 218 70 208 112 204 74 180 60 150 38z" fill="#16131c"/>
+      <circle cx="128" cy="102" r="6"/><circle cx="172" cy="102" r="6"/><path d="M138 128q12 11 24 0" fill="none" stroke="#e2301f" stroke-width="6" stroke-linecap="round"/>
+      <circle cx="110" cy="120" r="8" fill="#ffb3a8"/><circle cx="190" cy="120" r="8" fill="#ffb3a8"/>
+      <path d="M150 166 116 152 112 188zM150 166 184 152 188 188z" fill="#ffc928" stroke="#16131c" stroke-width="4"/>
+      <rect x="66" y="192" width="168" height="212" rx="20" fill="#16131c"/><rect x="74" y="200" width="152" height="196" rx="14" fill="var(--e)"/>
+    </symbol>
+    <symbol id="c-poupees" viewBox="0 0 500 700">
+      <rect width="500" height="700" rx="28" fill="#fff"/>
+      <rect x="62" y="42" width="376" height="616" rx="6" fill="#1d3fd8" stroke="#16131c" stroke-width="4"/>
+      <path d="M64 560H436V652H64z" fill="#142c9e"/><ellipse cx="262" cy="634" rx="160" ry="18" fill="#0c1c6b"/>
+      <use href="#poupee" x="66" y="76" width="368" height="560" style="--c:#e2301f;--e:#ffd95e"/>
+      <use href="#poupee" x="170" y="334" width="160" height="240" style="--c:#1d3fd8;--e:#fff"/>
+      <use href="#poupee" x="215" y="446" width="70" height="104" style="--c:#ffc928;--e:#e2301f"/>
+      <g id="idx-v" fill="#e2301f"><text x="32" y="78" text-anchor="middle" font-family="Rokkitt,serif" font-weight="800" font-size="52">V</text><use href="#carreau" x="16" y="88" width="32" height="32"/></g>
+      <use href="#idx-v" transform="rotate(180 250 350)"/>
+    </symbol>
+
+    <!-- Carte : un tee-shirt dont le motif est une matrice de risques -->
+    <symbol id="c-tshirt" viewBox="0 0 500 700">
+      <rect width="500" height="700" rx="28" fill="#fff"/>
+      <rect x="62" y="42" width="376" height="616" rx="6" fill="#e2301f" stroke="#16131c" stroke-width="4"/>
+      <path d="M64 110H436" stroke="#16131c" stroke-width="10"/>
+      <path d="M250 196V164C288 160 286 116 256 112 236 110 226 124 230 138" fill="none" stroke="#16131c" stroke-width="9" stroke-linecap="round"/>
+      <path d="M142 236 250 188 358 236" fill="none" stroke="#16131c" stroke-width="9" stroke-linejoin="round"/>
+      <path d="M190 220C205 258 295 258 310 220L376 246 430 356 372 386 370 350V572H130V350L128 386 70 356 124 246z" fill="#b51f12" transform="translate(12 12)"/>
+      <path id="tee" d="M190 220C205 258 295 258 310 220L376 246 430 356 372 386 370 350V572H130V350L128 386 70 356 124 246z" fill="#fff"/>
+      <g clip-path="url(#torse)" id="matrice"></g>
+      <path d="M190 220C205 258 295 258 310 220L376 246 430 356 372 386 370 350V572H130V350L128 386 70 356 124 246z" fill="none" stroke="#16131c" stroke-width="6" stroke-linejoin="round"/>
+      <g font-family="Rokkitt,serif" font-weight="800" font-size="30" fill="#fff" text-anchor="middle"><text x="250" y="616">Vraisemblance</text><text transform="translate(108 482) rotate(-90)">Gravité</text></g>
+      <g id="idx-10" fill="#e2301f"><text x="32" y="78" text-anchor="middle" font-family="Rokkitt,serif" font-weight="800" font-size="48" letter-spacing="-4">10</text><use href="#coeur" x="16" y="88" width="32" height="32"/></g>
+      <use href="#idx-10" transform="rotate(180 250 350)"/>
+    </symbol>
+
+    <!-- Carte : l'hameçon et l'enveloppe -->
+    <symbol id="c-hamecon" viewBox="0 0 500 700">
+      <rect width="500" height="700" rx="28" fill="#fff"/>
+      <g clip-path="url(#cadre)">
+        <rect x="62" y="42" width="376" height="616" fill="#ffc928"/>
+        <path d="M62 170q47-30 94 0t94 0 94 0 94 0V660H62z" fill="#3f63f2"/>
+        <path d="M62 330q47-26 94 0t94 0 94 0 94 0V660H62z" fill="#1d3fd8"/>
+        <path d="M62 520q47-26 94 0t94 0 94 0 94 0V660H62z" fill="#142c9e"/>
+        <path d="M300 40V210" stroke="#16131c" stroke-width="5"/>
+        <g transform="rotate(8 300 310)"><rect x="212" y="258" width="180" height="120" fill="#0c1c6b" transform="translate(9 10)"/><rect x="212" y="258" width="180" height="120" fill="#fff" stroke="#16131c" stroke-width="6"/><path d="M212 258 302 330 392 258" fill="none" stroke="#16131c" stroke-width="6" stroke-linejoin="round"/><circle cx="302" cy="330" r="19" fill="#e2301f" stroke="#16131c" stroke-width="5"/></g>
+        <path d="M300 218V404C300 462 222 462 222 400L246 424" fill="none" stroke="#16131c" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M300 218V404C300 462 222 462 222 400L246 424" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="300" cy="212" r="12" fill="#ffc928" stroke="#16131c" stroke-width="6"/>
+        <path d="M44 498 84 540C128 474 210 462 270 512L234 540 276 570C216 628 128 610 84 560L44 604z" fill="#e2301f" stroke="#16131c" stroke-width="6" stroke-linejoin="round"/>
+        <path d="M150 492C176 520 176 566 150 596" fill="none" stroke="#16131c" stroke-width="6"/><circle cx="208" cy="524" r="13" fill="#fff" stroke="#16131c" stroke-width="5"/><circle cx="212" cy="522" r="5"/>
+        <g fill="none" stroke="#fff" stroke-width="5"><circle cx="318" cy="520" r="10"/><circle cx="346" cy="484" r="6"/><circle cx="302" cy="484" r="5"/></g>
+      </g>
+      <rect x="62" y="42" width="376" height="616" rx="6" fill="none" stroke="#16131c" stroke-width="4"/>
+      <g id="idx-9" fill="#16131c"><text x="32" y="78" text-anchor="middle" font-family="Rokkitt,serif" font-weight="800" font-size="52">9</text><use href="#pique" x="16" y="88" width="32" height="32"/></g>
+      <use href="#idx-9" transform="rotate(180 250 350)"/>
+    </symbol>
+
+    <!-- Carte : l'as de pique, serrure à trois clés -->
+    <symbol id="c-as" viewBox="0 0 500 700">
+      <rect width="500" height="700" rx="28" fill="#fff"/>
+      <rect x="62" y="42" width="376" height="616" rx="6" fill="#fff" stroke="#16131c" stroke-width="4"/>
+      <use href="#pique" x="80" y="150" width="340" height="400" fill="#16131c"/>
+      <g fill="#ffc928"><circle cx="250" cy="330" r="34"/><path d="M234 344h32l14 82h-60z"/></g>
+      <g id="idx-a" fill="#16131c"><text x="32" y="78" text-anchor="middle" font-family="Rokkitt,serif" font-weight="800" font-size="52">A</text><use href="#pique" x="16" y="88" width="32" height="32"/></g>
+      <use href="#idx-a" transform="rotate(180 250 350)"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="bar">
+  <a class="brand" href="#accueil"><svg aria-hidden="true"><use href="#pique"/></svg>Faiza Haddadi</a>
+  <nav aria-label="Navigation principale">
+    <a href="#projets">Projets</a>
+    <a href="#parcours">Parcours</a>
+    <a href="#competences">Compétences</a>
+    <a href="#contact" class="cta">Contact</a>
+  </nav>
+</header>
+
+<main>
+<!-- ============ Accueil : une carte, deux faces ============ -->
+<section class="hero" id="accueil">
+  <div class="who">
+    <h1>Faiza <span>Haddadi</span></h1>
+    <p>Je protège des systèmes, et j'apprends comment on les casse.</p>
+    <p class="now">Master 2 Sécurité des Systèmes Informatiques à Rouen, en alternance chez Sanofi jusqu'en septembre 2027.</p>
+    <p class="acts"><a class="btn sun" href="#projets">Voir mes projets</a><a class="btn" href="#contact">Me contacter</a></p>
+  </div>
+
+  <div class="stage" id="stage">
+    <div class="split" id="split" aria-hidden="true"></div>
+    <div class="tilt" id="tilt">
+      <svg class="queen" id="queen" viewBox="0 0 500 700" role="img" aria-label="Carte à jouer illustrée à deux têtes. En haut, une dame couronnée tient une clé : la défense. En bas, une figure masquée tient un hameçon : l'attaque.">
+        <rect x="1" y="1" width="498" height="698" rx="28" fill="#fff"/>
+        <!-- La défense -->
+        <g id="defense">
+          <g clip-path="url(#haut)">
+            <path d="M62 42H438V300L62 400z" fill="#fff"/>
+            <circle cx="250" cy="172" r="146" fill="#ffc928"/>
+            <g stroke="#e2301f" stroke-width="5" id="rayons"></g>
+            <path d="M250 74C160 74 148 140 150 200 151 244 136 268 118 296H382C364 268 349 244 350 200 352 140 340 74 250 74z" fill="#16131c"/>
+            <path d="M250 242C340 246 405 268 446 336V420H54V336C95 268 160 246 250 242z" fill="url(#points)" stroke="#16131c" stroke-width="5"/>
+            <path d="M212 300H288L304 430H196z" fill="url(#losanges)" stroke="#16131c" stroke-width="5"/>
+            <path d="M168 252C200 312 300 312 332 252L362 264C324 350 176 350 138 264z" fill="#ffc928" stroke="#16131c" stroke-width="5"/>
+            <g fill="#e2301f" stroke="#16131c" stroke-width="3"><circle cx="250" cy="314" r="9"/><circle cx="206" cy="305" r="7"/><circle cx="294" cy="305" r="7"/><circle cx="170" cy="284" r="6"/><circle cx="330" cy="284" r="6"/></g>
+            <path d="M222 214V258C234 284 266 284 278 258V214z" fill="#fff" stroke="#16131c" stroke-width="4"/>
+            <path d="M222 236C240 252 262 252 278 234V214H222z" fill="#b9c6ff"/>
+            <path d="M192 150C192 104 308 104 308 150 311 204 286 244 250 247 214 244 189 204 192 150z" fill="#fff" stroke="#16131c" stroke-width="4"/>
+            <path d="M252 112C306 112 306 150 306 150 309 203 285 242 250 245L252 206 266 199 252 168z" fill="#dbe2ff"/>
+            <path d="M250 106C226 138 198 150 188 206 170 130 200 88 250 88S330 130 312 206C302 150 274 138 250 106z" fill="#16131c"/>
+            <g fill="none" stroke="#16131c" stroke-width="5" stroke-linecap="round"><path d="M208 160Q222 150 238 158M262 158Q278 150 292 160"/><path d="M252 170 265 199 248 202" stroke-width="4" stroke-linejoin="round"/></g>
+            <g stroke="#16131c" stroke-width="4"><path d="M207 178Q223 163 240 178 223 189 207 178zM260 178Q277 163 293 178 277 189 260 178z" fill="#fff"/><circle cx="224" cy="177" r="6" fill="#1d3fd8"/><circle cx="277" cy="177" r="6" fill="#1d3fd8"/></g>
+            <path d="M231 219Q242 211 250 216 258 211 269 219 250 234 231 219z" fill="#e2301f"/>
+            <g fill="#ffc928" stroke="#16131c" stroke-width="3"><circle cx="184" cy="226" r="9"/><circle cx="316" cy="226" r="9"/></g>
+            <path d="M180 112 164 66 208 88 250 54 292 88 336 66 320 112Q250 90 180 112z" fill="#ffc928" stroke="#16131c" stroke-width="5" stroke-linejoin="round"/>
+            <path d="M250 54 292 88 336 66 320 112Q286 101 250 101z" fill="#eda700"/>
+            <path d="M180 112Q250 90 320 112L318 124Q250 103 182 124z" fill="#e2301f" stroke="#16131c" stroke-width="4"/>
+            <g fill="#e2301f" stroke="#16131c" stroke-width="3"><circle cx="164" cy="64" r="8"/><circle cx="250" cy="54" r="8"/><circle cx="336" cy="64" r="8"/></g>
+            <!-- la clé -->
+            <g transform="translate(112 0)">
+              <g fill="none" stroke="#16131c" stroke-linecap="round"><circle cy="128" r="28" stroke-width="24"/><path d="M0 156V362M0 324H34M0 350H26" stroke-width="22"/></g>
+              <g fill="none" stroke="#ffc928" stroke-linecap="round"><circle cy="128" r="28" stroke-width="14"/><path d="M0 156V362M0 324H34M0 350H26" stroke-width="12"/></g>
+              <use href="#main-dessin" y="252" style="--manche:#1d3fd8"/>
+            </g>
+            <use href="#pique" x="368" y="60" width="54" height="62" fill="#16131c"/>
+          </g>
+          <g fill="#16131c"><text x="32" y="82" text-anchor="middle" font-family="Rokkitt,serif" font-weight="800" font-size="56">D</text><use href="#pique" x="15" y="93" width="34" height="34"/></g>
+        </g>
+        <!-- L'attaque, tête en bas -->
+        <g id="attaque" transform="rotate(180 250 350)">
+          <g clip-path="url(#haut)">
+            <path d="M62 42H438V300L62 400z" fill="#fff"/>
+            <circle cx="250" cy="172" r="146" fill="#1d3fd8"/>
+            <g stroke="#fff" stroke-width="5" id="rayons2"></g>
+            <path d="M250 52C158 56 136 146 142 212 126 246 86 262 54 336V420H446V336C414 262 374 246 358 212 364 146 342 56 250 52z" fill="url(#ecailles)" stroke="#16131c" stroke-width="5"/>
+            <path d="M250 52C342 56 364 146 358 212 374 246 414 262 446 336V420H340C370 340 330 290 318 240 336 150 310 80 250 52z" fill="#16131c" opacity=".28"/>
+            <path d="M250 78C182 82 166 146 172 208 178 262 220 288 250 290 280 288 322 262 328 208 334 146 318 82 250 78z" fill="#16131c" stroke="#ffc928" stroke-width="9"/>
+            <path d="M198 150C198 112 302 112 302 150 305 204 282 244 250 247 218 244 195 204 198 150z" fill="#fff"/>
+            <path d="M252 122C300 122 300 150 300 150 303 203 281 242 250 245L252 210 266 203 252 176z" fill="#ffd3cd"/>
+            <path d="M188 162Q220 142 250 164 280 142 312 162 310 200 278 200 258 198 250 182 242 198 222 200 190 200 188 162z" fill="#e2301f" stroke="#16131c" stroke-width="4"/>
+            <g fill="#fff" stroke="#16131c" stroke-width="3"><path d="M204 172 238 182Q218 194 204 172zM296 172 262 182Q282 194 296 172z"/></g><circle cx="222" cy="182" r="4.500"/><circle cx="278" cy="182" r="4.500"/>
+            <path d="M252 188 264 205 249 208" fill="none" stroke="#16131c" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M232 224Q254 232 272 217" fill="none" stroke="#16131c" stroke-width="6" stroke-linecap="round"/>
+            <path d="M196 292Q250 322 304 292L300 314Q250 344 200 314z" fill="#ffc928" stroke="#16131c" stroke-width="5"/><circle cx="250" cy="321" r="17" fill="#fff" stroke="#16131c" stroke-width="5"/><use href="#coeur" x="241" y="313" width="18" height="18" fill="#e2301f"/>
+            <!-- l'hameçon -->
+            <g transform="translate(104 0)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M0 42V100" stroke="#16131c" stroke-width="5"/>
+              <g id="ham"><circle cy="112" r="14"/><path d="M0 126V322C0 384 78 384 78 316L56 338"/></g>
+              <use href="#ham" stroke="#16131c" stroke-width="24"/><use href="#ham" stroke="#ffc928" stroke-width="13"/>
+              <use href="#main-dessin" y="236" style="--manche:#e2301f"/>
+            </g>
+            <use href="#coeur" x="368" y="62" width="54" height="58" fill="#e2301f"/>
+          </g>
+          <g fill="#e2301f"><text x="32" y="82" text-anchor="middle" font-family="Rokkitt,serif" font-weight="800" font-size="56">D</text><use href="#coeur" x="15" y="93" width="34" height="34"/></g>
+        </g>
+        <path d="M62 400 438 300" stroke="#16131c" stroke-width="5"/>
+        <rect x="62" y="42" width="376" height="616" rx="6" fill="none" stroke="#16131c" stroke-width="4"/>
+        <!-- Micro-impression, comme sur un billet de banque -->
+        <text class="micro" x="70" y="35">confidentialité · intégrité · disponibilité · SU{yn_qnzr_ninvg_ha_frperg} · treize</text>
+        <text class="micro" x="70" y="35" transform="rotate(180 250 350)">reconnaissance · exploitation · persistance · élévation · et surtout, un rapport</text>
+      </svg>
+      <i class="shine" aria-hidden="true"></i>
+    </div>
+    <button class="btn turn" id="turn" type="button">Retourner la carte</button>
+  </div>
+
+  <div class="sides" id="sides" data-side="defense">
+    <div class="side" data-is="defense">
+      <h2><svg aria-hidden="true"><use href="#pique"/></svg>Défendre</h2>
+      <p>Conformité, correctifs et fin de vie des systèmes chez Sanofi. ISO 27001, EBIOS RM et réponse à incident.</p>
+    </div>
+    <div class="side" data-is="attaque">
+      <h2><svg aria-hidden="true"><use href="#coeur"/></svg>Attaquer</h2>
+      <p>Pentest web, exploitation de binaires, phishing simulé, et des attaques contre notre propre protocole de poker.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ La main : cinq projets ============ -->
+<section class="fanband" id="projets">
+  <div class="wrap">
+    <h2>Cinq projets en main</h2>
+    <p>Choisissez une carte, ou faites défiler la partie.</p>
+    <ul class="fan" id="fan">
+      <li style="--i:-2"><a href="#mental-poker" aria-label="Mental Poker"><svg viewBox="0 0 500 700"><use href="#c-as"/></svg><b>Mental Poker</b></a></li>
+      <li style="--i:-1"><a href="#incident" aria-label="Réponse à incident"><svg viewBox="0 0 500 700"><use href="#c-insecte"/></svg><b>Réponse à incident</b></a></li>
+      <li style="--i:0"><a href="#machines" aria-label="Machines virtuelles en libre-service"><svg viewBox="0 0 500 700"><use href="#c-poupees"/></svg><b>Machines virtuelles</b></a></li>
+      <li style="--i:1"><a href="#risques" aria-label="Analyse de risques EBIOS RM"><svg viewBox="0 0 500 700"><use href="#c-tshirt"/></svg><b>Analyse de risques</b></a></li>
+      <li style="--i:2"><a href="#phishing" aria-label="Simulation de phishing"><svg viewBox="0 0 500 700"><use href="#c-hamecon"/></svg><b>Phishing simulé</b></a></li>
+    </ul>
+  </div>
+</section>
+
+<div class="deck">
+  <i class="pin" id="mental-poker"></i>
+  <article class="deal ink">
+    <div class="wrap poker">
+      <div class="txt">
+        <h3>Mental Poker</h3>
+        <p class="when">Octobre 2025 à juin 2026. Cheffe de projet, équipe de 8.</p>
+        <p>Comment jouer aux cartes à distance sans arbitre, quand personne ne se fait confiance&nbsp;? Avec mon équipe, on a travaillé sur un jeu en pair à pair où c'est la cryptographie qui empêche de tricher. J'ai mené le projet et je l'ai présenté lors d'un meetup.</p>
+        <p>On s'est appuyés sur le protocole de Barnett-Smart, via la bibliothèque LibTMCG, et on a simulé des attaques pour l'éprouver : homme du milieu, rejeu et collusion entre joueurs.</p>
+        <p class="tools">Chiffrement asymétrique, signatures numériques, preuves à divulgation nulle, réseau P2P, Scrum</p>
+      </div>
+      <div class="table" id="table">
+        <p class="say" id="status" aria-live="polite">Votre main est chiffrée. Il faut les clés des trois joueurs pour la lire.</p>
+        <ul class="hand" id="hand"></ul>
+        <div class="keys" id="keys">
+          <button class="btn" type="button" data-player="0">Clé d'Alice</button>
+          <button class="btn" type="button" data-player="1">Clé de Bob</button>
+          <button class="btn sun" type="button" data-player="2">Votre clé</button>
+          <button class="btn cheat" type="button" id="cheat">Tricher avec une fausse clé</button>
+          <button class="btn sun" type="button" id="deal" hidden>Redistribuer</button>
         </div>
-    </header>
+        <p class="note">Le chiffrement ElGamal et la preuve sont réellement calculés dans votre navigateur. Version pédagogique : nombres trop petits pour être sûrs, un seul appareil, pas de mélange à plusieurs.</p>
+      </div>
+    </div>
+  </article>
 
-    <section id="accueil" class="hero">
-        <canvas id="wall" aria-hidden="true"></canvas>
-        <div class="wrap">
-            <h1 aria-label="Faiza Haddadi"><span data-decode>Faiza</span> <span data-decode>Haddadi</span></h1>
-            <p>Je protège des systèmes, et j'apprends comment on les casse. Master 2 Sécurité des Systèmes Informatiques à Rouen, en alternance chez Sanofi.</p>
-            <p class="actions">
-                <a class="btn full" href="#projets">Voir mes projets</a>
-                <a class="btn" href="#terminal">Ouvrir le terminal</a>
-            </p>
-        </div>
-    </section>
+  <i class="pin" id="incident"></i>
+  <article class="deal white">
+    <div class="wrap duo">
+      <svg class="pic" viewBox="0 0 500 700" role="img" aria-label="Un malware dessiné comme un scarabée épinglé, étiqueté pièce à conviction"><use href="#c-insecte"/></svg>
+      <div class="txt">
+        <h3>Réponse à incident</h3>
+        <p class="when">Octobre 2026 à mars 2027. <mark>En cours</mark></p>
+        <p>Projet de groupe de M2, mené pour une cliente. Je rédige des fiches de collecte de preuves et les scénarios d'incident du document d'architecture technique. Dans notre étude des outils DFIR, je m'occupe de l'analyse de malwares.</p>
+        <p class="tools">DFIR, FLARE-VM, REMnux</p>
+        <p class="note">Sur la carte : 4D 5A, les deux premiers octets d'un exécutable Windows.</p>
+      </div>
+    </div>
+  </article>
 
-    <section id="terminal" class="wrap block term-grid">
-        <div>
-            <h2 data-decode>Interrogez-moi</h2>
-            <p>Ce terminal répond pour de vrai. Tapez une commande, ou choisissez-en une.</p>
-            <div class="quick" id="quick">
-                <button type="button">whoami</button>
-                <button type="button">nmap faiza</button>
-                <button type="button">cat sanofi.txt</button>
-                <button type="button">ls</button>
-                <button type="button">aide</button>
-            </div>
-            <div class="ctf">
-                <h3>Trois flags sont cachés sur ce site</h3>
-                <p>Ils ont la forme FH{...}. Validez-les ici avec la commande <code>flag</code>. Bloqué ? Tapez <code>indice</code>.</p>
-            </div>
-        </div>
-        <div class="term" id="term">
-            <div class="out" id="out" role="log" aria-label="Sortie du terminal" tabindex="0"></div>
-            <form id="prompt">
-                <label for="cmd">visiteur@faiza:~$</label>
-                <input id="cmd" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="send">
-            </form>
-        </div>
-    </section>
+  <i class="pin" id="machines"></i>
+  <article class="deal red">
+    <div class="wrap duo flip">
+      <svg class="pic" viewBox="0 0 500 700" role="img" aria-label="Des poupées russes : une machine dans une machine dans une machine"><use href="#c-poupees"/></svg>
+      <div class="txt">
+        <h3>Machines virtuelles en libre-service</h3>
+        <p class="when">Novembre 2026 à janvier 2027. <mark>En cours</mark></p>
+        <p>Projet de groupe de M2 en administration réseau. On installe Proxmox dans une machine virtuelle fournie par l'université, pour que les étudiants puissent obtenir leurs propres VM.</p>
+        <p class="tools">Proxmox, VMware vSphere, virtualisation imbriquée</p>
+        <p class="note">Sur la carte : une machine dans une machine dans une machine.</p>
+      </div>
+    </div>
+  </article>
 
-    <main>
-        <section id="projets" class="wrap block">
-            <h2 data-decode>Projets</h2>
+  <i class="pin" id="risques"></i>
+  <article class="deal sunny">
+    <div class="wrap duo">
+      <svg class="pic" viewBox="0 0 500 700" role="img" aria-label="Un tee-shirt dont le motif est une matrice de risques, gravité contre vraisemblance"><use href="#c-tshirt"/></svg>
+      <div class="txt">
+        <h3>Analyse de risques EBIOS RM</h3>
+        <p class="when">Fin 2026</p>
+        <p>Étude de cours sur le site d'une boutique de vêtements en ligne, avec la méthode EBIOS Risk Manager de l'ANSSI.</p>
+        <p class="tools">EBIOS RM, gouvernance, gestion des risques</p>
+        <p class="note">Sur la carte : le tee-shirt porte une matrice de risques.</p>
+      </div>
+    </div>
+  </article>
 
-            <article class="lead">
-            <!-- Démo de mental poker : le chiffrement est fait dans script.js -->
-            <div class="demo">
-                <ul class="hand" id="hand" aria-label="Cinq cartes chiffrées"></ul>
-                <p class="status" id="status" aria-live="polite">Ces cinq cartes sont chiffrées. Il faut les clés des trois joueurs pour les lire.</p>
-                <div class="keys" id="keys">
-                    <button type="button" data-player="0">Clé d'Alice</button>
-                    <button type="button" data-player="1">Clé de Bob</button>
-                    <button type="button" data-player="2">Votre clé</button>
-                    <button type="button" id="deal" hidden>Redistribuer</button>
-                </div>
-            </div>
-                <div>
-                    <h3>Mental Poker</h3>
-                    <p class="when">Octobre 2025 à juin 2026, cheffe de projet d'une équipe de 8</p>
-                    <p>Comment jouer aux cartes à distance sans arbitre, quand personne ne se fait confiance ? Avec mon équipe, on a travaillé sur un jeu en pair à pair où c'est la cryptographie qui empêche de tricher. J'ai mené le projet et je l'ai présenté lors d'un meetup.</p>
-                    <p>On s'est appuyés sur le protocole de Barnett-Smart, via la bibliothèque LibTMCG, et on a simulé des attaques pour l'éprouver : homme du milieu, rejeu et collusion entre joueurs.</p>
-                    <p class="tools">Chiffrement asymétrique, signatures numériques, preuves à divulgation nulle, réseau P2P, Scrum</p>
-                </div>
-                <div class="how">
-                    <h4>Le principe</h4>
-                    <ol>
-                        <li><strong>Une clé partagée.</strong> Chaque joueur garde un morceau de la clé. Aucun ne peut déchiffrer seul.</li>
-                        <li><strong>Un mélange vérifiable.</strong> Chacun mélange et rechiffre le paquet, puis prouve qu'il n'a pas triché sans rien révéler.</li>
-                        <li><strong>Une carte dévoilée à plusieurs.</strong> Elle n'apparaît que si tout le monde retire sa part du chiffrement.</li>
-                    </ol>
-                </div>
-            </article>
+  <i class="pin" id="phishing"></i>
+  <article class="deal blue">
+    <div class="wrap duo flip">
+      <svg class="pic" viewBox="0 0 500 700" role="img" aria-label="Un poisson s'approche d'une enveloppe accrochée à un hameçon"><use href="#c-hamecon"/></svg>
+      <div class="txt">
+        <h3>Simulation de phishing</h3>
+        <p class="when">Projet personnel, terminé</p>
+        <p>Un environnement isolé pour monter de fausses campagnes de phishing et montrer comment elles fonctionnent, dans un but de sensibilisation. Les mails sont capturés par MailPit, puis analysés.</p>
+        <p class="tools">GoPhish, MailPit, VirtualBox, Windows 10</p>
+      </div>
+    </div>
+  </article>
+</div>
 
-            <div class="rows">
-                <article>
-                    <p class="when">Octobre 2026 à mars 2027<br><span class="now">En cours</span></p>
-                    <div>
-                        <h3>Réponse à incident</h3>
-                        <p>Projet de groupe de M2, mené pour une cliente. Je rédige des fiches de collecte de preuves et les scénarios d'incident du document d'architecture technique. Dans notre étude des outils DFIR, je m'occupe de l'analyse de malwares.</p>
-                        <p class="tools">DFIR, FLARE-VM, REMnux</p>
-                    </div>
-                </article>
-                <article>
-                    <p class="when">Novembre 2026 à janvier 2027<br><span class="now">En cours</span></p>
-                    <div>
-                        <h3>Machines virtuelles en libre-service</h3>
-                        <p>Projet de groupe de M2 en administration réseau. On installe Proxmox dans une machine virtuelle fournie par l'université, pour que les étudiants puissent obtenir leurs propres VM.</p>
-                        <p class="tools">Proxmox, VMware vSphere, virtualisation imbriquée</p>
-                    </div>
-                </article>
-                <article>
-                    <p class="when">Fin 2026</p>
-                    <div>
-                        <h3>Analyse de risques EBIOS RM</h3>
-                        <p>Étude de cours sur le site d'une boutique de vêtements en ligne, avec la méthode EBIOS Risk Manager de l'ANSSI.</p>
-                        <p class="tools">EBIOS RM, gouvernance, gestion des risques</p>
-                    </div>
-                </article>
-                <article>
-                    <p class="when">Projet personnel<br>Terminé</p>
-                    <div>
-                        <h3>Simulation de phishing</h3>
-                        <p>Un environnement isolé pour monter de fausses campagnes de phishing et montrer comment elles fonctionnent, dans un but de sensibilisation. Les mails sont capturés par MailPit, puis analysés.</p>
-                        <p class="tools">GoPhish, MailPit, VirtualBox, Windows 10</p>
-                    </div>
-                </article>
-            </div>
-        </section>
+<!-- ============ Parcours ============ -->
+<section class="path" id="parcours">
+  <div class="wrap">
+    <h2>Parcours</h2>
+    <ol class="years" id="years">
+      <li data-from="2026-10" data-to="2027-10" class="hot"><div><h3>Alternante chez Sanofi</h3><p class="when">Octobre 2026 à septembre 2027</p><p>Sécurité des systèmes d'information et gestion de l'obsolescence, auprès du responsable informatique du site. Conformité cybersécurité, gestion des correctifs, suivi du matériel et des logiciels en fin de vie, veille technologique.</p></div></li>
+      <li data-from="2025-09" data-to="2027-10"><div><h3>Master Sécurité des Systèmes Informatiques</h3><p class="when">2025 à 2027, Université de Rouen Normandie</p><p>Exploitation de vulnérabilités, pentest web, cryptographie, administration réseau et réponse à incident. Je suis aussi représentante de la promotion de M2.</p></div></li>
+      <li data-from="2024-02" data-to="2026-09"><div><h3>Animatrice scientifique</h3><p class="when">Février 2024 à août 2026, Rouen</p><p>Visites guidées et animations sur l'IA, le numérique, l'espace et la biologie marine, pour des groupes de 30 à 40 personnes, enfants comme adultes. J'y ai appris à expliquer simplement des sujets compliqués.</p></div></li>
+      <li data-from="2022-09" data-to="2025-09"><div><h3>Licence Informatique</h3><p class="when">2022 à 2025, Université de Rouen Normandie</p><p>Réseaux, systèmes d'exploitation, compilation et programmation.</p></div></li>
+      <li data-from="2021-09" data-to="2022-09"><div><h3>Licence Mathématiques et Informatique</h3><p class="when">2021 à 2022, USTHB, Alger</p><p>Première année.</p></div></li>
+    </ol>
+  </div>
+</section>
 
-        <section id="parcours" class="tint">
-            <div class="wrap block">
-                <h2 data-decode>Parcours</h2>
-                <div class="two">
-                    <div>
-                        <h3 class="col">Expérience</h3>
-                        <article class="step">
-                            <p class="when">Octobre 2026 à septembre 2027</p>
-                            <h4>Alternante chez Sanofi</h4>
-                            <p>Sécurité des systèmes d'information et gestion de l'obsolescence, auprès du responsable informatique du site. Mon poste couvre la conformité cybersécurité, la gestion des correctifs, le suivi du matériel et des logiciels en fin de vie, et la veille technologique.</p>
-                        </article>
-                        <article class="step">
-                            <p class="when">Février 2024 à août 2026</p>
-                            <h4>Animatrice scientifique</h4>
-                            <p>Visites guidées et animations à Rouen sur l'IA, le numérique, l'espace et la biologie marine, pour des groupes de 30 à 40 personnes, enfants comme adultes. J'y ai appris à expliquer simplement des sujets compliqués.</p>
-                        </article>
-                    </div>
-                    <div>
-                        <h3 class="col">Formation</h3>
-                        <article class="step">
-                            <p class="when">2025 à 2027</p>
-                            <h4>Master Sécurité des Systèmes Informatiques</h4>
-                            <p>Université de Rouen Normandie. Exploitation de vulnérabilités, pentest web, cryptographie, administration réseau et réponse à incident. Je suis aussi représentante de la promotion de M2.</p>
-                        </article>
-                        <article class="step">
-                            <p class="when">2022 à 2025</p>
-                            <h4>Licence Informatique</h4>
-                            <p>Université de Rouen Normandie. Réseaux, systèmes d'exploitation, compilation et programmation.</p>
-                        </article>
-                        <article class="step">
-                            <p class="when">2021 à 2022</p>
-                            <h4>Licence Mathématiques et Informatique</h4>
-                            <p>USTHB, Alger. Première année.</p>
-                        </article>
-                    </div>
-                </div>
-            </div>
-        </section>
+<!-- ============ Compétences : les quatre couleurs ============ -->
+<section class="suits" id="competences">
+  <h2 class="wrap">Quatre couleurs dans mon jeu</h2>
+  <div class="four">
+    <article class="ink"><svg aria-hidden="true"><use href="#pique"/></svg><h3>Sécurité offensive</h3><p>Pentest web (OWASP, XSS, injection SQL), exploitation de binaires, simulation de phishing</p><p class="note">Mis en pratique dans <a href="#phishing">Simulation de phishing</a></p></article>
+    <article class="red"><svg aria-hidden="true"><use href="#coeur"/></svg><h3>Gouvernance et risques</h3><p>ISO 27001, EBIOS RM, RGPD</p><p class="note">Mis en pratique dans <a href="#risques">Analyse de risques</a></p></article>
+    <article class="blue"><svg aria-hidden="true"><use href="#carreau"/></svg><h3>Cryptographie</h3><p>RSA, signatures numériques, protocoles à divulgation nulle</p><p class="note">Mis en pratique dans <a href="#mental-poker">Mental Poker</a></p></article>
+    <article class="sunny"><svg aria-hidden="true"><use href="#trefle"/></svg><h3>Réseaux et systèmes</h3><p>TCP/IP, DNS, DHCP, ARP, Wireshark, pare-feu UFW. Linux, Windows, Docker, VMware, Proxmox, Microsoft Azure</p><p class="note">Mis en pratique dans <a href="#machines">Machines virtuelles</a></p></article>
+  </div>
+  <dl class="wrap more">
+    <div><dt>Programmation</dt><dd>Python, C, Java, PHP, JavaScript, OCaml, assembleur, SQL (Oracle, MariaDB), Git</dd></div>
+    <div><dt>Langues</dt><dd>Français, anglais, arabe, kabyle</dd></div>
+    <div><dt>À côté</dt><dd>CTF, taekwondo, lecture</dd></div>
+  </dl>
+</section>
 
-        <section id="competences" class="wrap block">
-            <h2 data-decode>Compétences</h2>
-            <dl class="skills">
-                <div><dt>Gouvernance et risques</dt><dd>ISO 27001, EBIOS RM, RGPD</dd></div>
-                <div><dt>Sécurité offensive</dt><dd>Pentest web (OWASP, XSS, injection SQL), exploitation de binaires, simulation de phishing</dd></div>
-                <div><dt>Cryptographie</dt><dd>RSA, signatures numériques, protocoles à divulgation nulle</dd></div>
-                <div><dt>Réseaux</dt><dd>TCP/IP, DNS, DHCP, ARP, Wireshark, pare-feu UFW</dd></div>
-                <div><dt>Systèmes</dt><dd>Linux, Windows, Docker, VMware, Proxmox, Microsoft Azure</dd></div>
-                <div><dt>Programmation</dt><dd>Python, C, Java, PHP, JavaScript, OCaml, assembleur, SQL (Oracle, MariaDB), Git</dd></div>
-                <div><dt>Langues</dt><dd>Français, anglais, arabe, kabyle</dd></div>
-                <div><dt>À côté</dt><dd>CTF, taekwondo, lecture</dd></div>
-            </dl>
-        </section>
-    </main>
+<!-- ============ Le joker : mini CTF ============ -->
+<section class="joker ink" id="joker">
+  <div class="wrap duo">
+    <div class="jcard" id="jcard" data-open="0">
+      <svg viewBox="0 0 500 700" role="img" aria-label="Carte joker, verrouillée tant que les trois clés ne sont pas trouvées">
+        <rect width="500" height="700" rx="28" fill="#fff"/><rect x="62" y="42" width="376" height="616" rx="6" fill="#e2301f" stroke="#16131c" stroke-width="4"/>
+        <g class="face">
+          <path d="M150 400C90 330 60 300 84 214 150 230 180 270 196 320 196 240 214 170 250 130 286 170 304 240 304 320 320 270 350 230 416 214 440 300 410 330 350 400z" fill="#1d3fd8" stroke="#16131c" stroke-width="6" stroke-linejoin="round"/>
+          <path d="M196 320C196 240 214 170 250 130 286 170 304 240 304 320L320 400H180z" fill="#ffc928" stroke="#16131c" stroke-width="6"/>
+          <g fill="#fff" stroke="#16131c" stroke-width="6"><circle cx="84" cy="210" r="17"/><circle cx="250" cy="124" r="17"/><circle cx="416" cy="210" r="17"/><path d="M150 384H350V440C350 520 300 566 250 566S150 520 150 440z"/></g>
+          <path d="M190 446q20-22 40 0M270 446q20-22 40 0" fill="none" stroke="#16131c" stroke-width="8" stroke-linecap="round"/><path d="M196 484Q250 552 304 484z" fill="#16131c"/><circle cx="176" cy="480" r="12" fill="#ff9a8c"/><circle cx="324" cy="480" r="12" fill="#ff9a8c"/>
+          <text x="250" y="632" text-anchor="middle" font-family="Rokkitt,serif" font-weight="800" font-size="50" fill="#fff">Joker</text>
+        </g>
+        <g class="locks" id="locks"></g>
+      </svg>
+    </div>
+    <div class="txt">
+      <h2>Il manque une carte</h2>
+      <p>Le joker est fermé par trois clés cachées sur ce site. Elles ont la forme FH{...}. Une clé trouvée, une serrure s'ouvre.</p>
+      <form id="unlock"><label for="key">Votre clé</label><div><input id="key" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="FH{...}"><button class="btn sun">Essayer</button></div></form>
+      <p id="verdict" role="status">Trois serrures fermées.</p>
+      <details><summary>Voir les indices</summary><ul><li>Les développeurs laissent parfois des commentaires dans leur code.</li><li>Les billets de banque ont une micro-impression. La grande carte aussi, et César l'aurait lue.</li><li>Au Mental Poker, il faut parfois tricher pour apprendre quelque chose.</li></ul></details>
+    </div>
+  </div>
+</section>
+</main>
 
-    <footer id="contact" class="contact">
-        <div class="wrap block">
-            <h2 data-decode>On en parle ?</h2>
-            <p>Pour un projet, une question ou un échange sur la cybersécurité, écrivez-moi.</p>
-            <p class="mail"><a href="mailto:haddadifaiza03@gmail.com">haddadifaiza03@gmail.com</a></p>
-            <p class="actions">
-                <button class="btn full" type="button" id="copy">Copier l'adresse</button>
-                <a class="btn" href="https://linkedin.com/in/FaizaHADDADI" target="_blank" rel="noopener">Voir mon LinkedIn</a>
-            </p>
-            <p class="end">Faiza Haddadi, Rouen, 2026</p>
-        </div>
-    </footer>
-
-    <script src="script.js"></script>
+<!-- ============ Contact ============ -->
+<footer class="contact sunny" id="contact">
+  <div class="wrap">
+    <h2>À vous de jouer</h2>
+    <p>Pour un poste, un projet ou un échange sur la cybersécurité, écrivez-moi.</p>
+    <p class="mail"><a href="mailto:haddadifaiza03@gmail.com">haddadifaiza03<wbr>@gmail.com</a></p>
+    <p class="acts"><button class="btn dark" type="button" id="copy">Copier l'adresse</button><a class="btn" href="https://linkedin.com/in/FaizaHADDADI" target="_blank" rel="noopener">Voir mon LinkedIn</a></p>
+    <p class="end">Faiza Haddadi, Rouen, 2026</p>
+  </div>
+</footer>
+<script src="script.js"></script>
 </body>
 </html>
